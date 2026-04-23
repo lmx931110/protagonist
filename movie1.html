@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电影主角人格测试</title>
+    <style>
+        :root { --primary: #1a1a1a; --bg: #f2f2f5; --card: #ffffff; --text: #333; }
+        body { font-family: -apple-system, "PingFang SC", sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; box-sizing: border-box; }
+        .container { background: var(--card); padding: 45px 35px; border-radius: 28px; box-shadow: 0 15px 50px rgba(0,0,0,0.07); width: 100%; max-width: 460px; text-align: center; }
+        .hidden { display: none !important; }
+        .option-btn { display: block; width: 100%; padding: 22px; margin: 18px 0; border: 1px solid #e0e0e0; border-radius: 18px; background: #fff; cursor: pointer; font-size: 15px; text-align: left; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); line-height: 1.6; color: #444; font-weight: 500; }
+        .option-btn:hover { background: #fbfbfb; border-color: #bbb; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .option-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .progress-bar { width: 100%; height: 5px; background: #eee; border-radius: 10px; margin: 20px 0 40px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: 0.4s ease-out; }
+        #q-title { font-size: 20px; font-weight: 700; text-align: left; margin-bottom: 35px; min-height: 70px; line-height: 1.5; color: #111; }
+        .action-btn { width: 100%; padding: 20px; border-radius: 18px; background: var(--primary); color: #fff; border: none; font-size: 17px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .action-btn:hover { opacity: 0.9; transform: scale(1.02); }
+        #result-title { font-size: 34px; margin: 10px 0; font-weight: 900; letter-spacing: -1px; }
+        #result-desc { text-align: left; background: #f9f9fb; padding: 28px; border-radius: 22px; font-size: 15.5px; line-height: 1.8; margin: 25px 0; color: #444; border: 1px solid #eee; }
+        #q-idx { font-family: monospace; font-weight: bold; color: #aaa; margin-bottom: 5px; display: block; text-align: right; }
+        /* 电影名称标签样式 */
+        #r-movie { display: inline-block; padding: 6px 14px; background: #eee; color: #666; border-radius: 10px; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="start-page">
+        <h1 style="font-size: 32px; margin-bottom: 15px; letter-spacing: -1px;">🎬 电影主角测试</h1>
+        <p style="color: #888;">如果生活是一场无法回放的电影，<br>在那些极端的抉择瞬间，你会是谁？</p>
+        <button class="action-btn" onclick="start()">开启我的剧本</button>
+    </div>
+
+    <div id="q-page" class="hidden">
+        <span id="q-idx">01 / 20</span>
+        <div class="progress-bar"><div class="progress-fill" id="p-fill"></div></div>
+        <div id="q-title"></div>
+        <div id="opts"></div>
+    </div>
+
+    <div id="r-page" class="hidden">
+        <div id="r-movie">MOVIE TITLE</div>
+        <h2 style="font-size: 15px; color: #999; font-weight: 500; margin: 0;">你被分配到的角色是</h2>
+        <div id="result-title">主角名</div>
+        <div id="result-desc">描述内容</div>
+        <button class="action-btn" onclick="location.reload()">重新抉择</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { t: "1. 某天你收到一条陌生短信，对方声称握有一个能毁掉你目前幸福生活的秘密。你会：", o: [{ n: "让他立刻告诉我。真相再残酷也比活在虚假的幸福里强。", v: "T" }, { n: "立即拉黑。如果我现在很快乐，没必要去自找余生的麻烦。", v: "F" }] },
+        { t: "2. 在书店翻到一本旧书，主角和你同名且人生轨迹一模一样。你会：", o: [{ n: "觉得是离奇巧合，翻到版权页看看作者是谁，是否有端倪。", v: "S" }, { n: "感到背脊发凉，立刻翻到最后看看书里写的“结局”是什么。", v: "N" }] },
+        { t: "3. 进电梯发现里面只有一个不太熟的同事，气氛有些尴尬。你会：", o: [{ n: "主动开口打个招呼，聊聊这两天的天气或工作进度。", v: "E" }, { n: "低头看手机或盯着楼层显示屏，祈祷这几十秒快点结束。", v: "I" }] },
+        { t: "4. 你正准备洗澡睡觉，朋友突然打电话说：“我突然订了两张去海边音乐节的票，明天出发，去吗？”", o: [{ n: "拒绝。这种毫无准备的计划会打乱我明天的全部节奏。", v: "J" }, { n: "去啊！这种临时起意的冒险才是生活该有的样子。", v: "P" }] },
+        { t: "5. 如果未来有一款和你梦中情人一模一样的 AI 爱人，ta 能提供完美的情感反馈。你会：", o: [{ n: "不会和ta恋爱。没有灵魂、只有逻辑计算的关系是虚无的。", v: "T" }, { n: "会和ta恋爱。如果情感体验是真实的，对方是不是程序不重要。", v: "F" }] },
+        { t: "6. 如果深夜有人和你认真讨论“其实我们都活在虚拟系统里”，你的反应通常是：", o: [{ n: "觉得这话题挺扯，不如聊点现实中看得见摸得着的事情。", v: "S" }, { n: "瞬间来了兴致，开始和他讨论这个系统可能存在的逻辑漏洞。", v: "N" }] },
+        { t: "7. 在餐厅服务员上错了菜（但这道菜你也并不讨厌），你会：", o: [{ n: "礼貌地举手示意服务员，要求换回我最初点的菜。", v: "E" }, { n: "算了，不想引起注意和交涉，就这样吃吧，也没关系。", v: "I" }] },
+        { t: "8. 面临一个重要的 Deadline（截止日期），你通常的状态是：", o: [{ n: "提前几天就完成了，最后的时间用来反复检查确认。", v: "J" }, { n: "最后一刻才是高光时刻，没有那种紧迫感我根本写不出东西。", v: "P" }] },
+        { t: "9. 你发现好朋友为了升职，悄悄删掉了竞争对手的一份重要文件。你会：", o: [{ n: "严厉提醒ta这种行为的后果，如果ta没有悔改，甚至考虑会揭发。", v: "T" }, { n: "虽然会提醒ta，但会帮ta保守秘密。在这个残酷的世界，我永远站在我朋友这边。", v: "F" }] },
+        { t: "10. 在你每天回家的墙角，突然多出了一扇通往未知的神秘小门。你会：", o: [{ n: "观察周围看看是不是物业改建，然后正常走开，别惹麻烦。", v: "S" }, { n: "抑制不住地想走进去看看，总觉得那是通往另一世界的入口。", v: "N" }] },
+        { t: "11. 在旅途中，邻座的陌生人突然开始讲述他的生平故事。你会：", o: [{ n: "很有兴致地听下去，偶尔提问互动，觉得了解他人很有趣。", v: "E" }, { n: "礼貌微笑后戴上耳机，潜台词是“别跟我说话，我想静静”。", v: "I" }] },
+        { t: "12. 看着冰箱里只剩几个互不相干的食材，你会：", o: [{ n: "下楼去超市买齐配菜，按照菜谱正儿八经做一顿饭。", v: "J" }, { n: "随便把它们炒在一起，这种“开盲盒”般的料理也挺有趣。", v: "P" }] },
+        { t: "13. 你是一家全球的AI企业的研究员。某天你发现，公司宣称的“AI算力”其实源自成千上万个模拟人脑。这些大脑虽无肉身，却拥有完整的痛觉和自我意识。目前，这家公司支撑着全球的医疗和失业救助系统，一旦倒闭，现实世界将有数百万人死于饥荒和疾病。你会：", o: [{ n: "隐藏真相。虽然这很残忍，但用一部分“模拟意识”的痛苦换取现实世界数百万人的生存与稳定，是目前代价最小的方案。", v: "T" }, { n: "揭发真相。如果人类的繁荣必须建立在剥削“意识”和谎言之上，那么这种繁荣本质上就是一种邪恶，文明不该在腐烂的根基上延续。", v: "F" }] },
+        { t: "14. 当你预感今天会发生某件事（比如某人会找你）且真的发生了，你会：", o: [{ n: "觉得是统计学上的巧合，人总会记住猜中的而忘记猜错的。", v: "S" }, { n: "相信这是一种某种神秘的链接或心理暗示，甚至想研究一下。", v: "N" }] },
+        { t: "15. 朋友聚会非要每个人表演个节目，哪怕只是简单的自我介绍。你会：", o: [{ n: "大大方方地上台，甚至讲个段子逗大家开心，不觉得尴尬。", v: "E" }, { n: "感到局促不安，找借口推脱，或者表演一个最不起眼、最快结束的动作。", v: "I" }] },
+        { t: "16. 关于明早的闹钟，你的习惯通常是：", o: [{ n: "只设一个，响了就起。我的身体里仿佛有一个精准的钟。", v: "J" }, { n: "设三五个，每隔五分钟一个，在反复赖床和挣扎中醒来。", v: "P" }] },
+        { t: "17. 老板在会上提出了一个极度愚蠢的方案，但只有指出漏洞才有奖金。你：", o: [{ n: "当众逻辑清晰地指出所有漏洞，哪怕老板面子上挂不住。", v: "T" }, { n: "私下委婉提醒。虽然想要奖金，但我更看重人际关系的和谐。", v: "F" }] },
+        { t: "18. 向一个失明的人描述“红色”，你更倾向于：", o: [{ n: "描述实物的特质：它是滚烫的岩浆，是酸甜且硬朗的苹果。", v: "S" }, { n: "描述抽象的感觉：它是热烈的情感，是愤怒，也是生命力。", v: "N" }] },
+        { t: "19. 当你产生了一个很棒的创业点子或创意时，你倾向于：", o: [{ n: "立刻找人讨论，在和别人的意见碰撞中不断完善它。", v: "E" }, { n: "关起门来先自己琢磨透，等到完全成型了再告诉别人。", v: "I" }] },
+        { t: "20. 去一个完全陌生的商场寻找某个特定的店铺，你会：", o: [{ n: "先看指示图确定店在几楼，然后乘坐直梯直奔目标。", v: "J" }, { n: "随便选个门进去乱逛，逛到哪层算哪层，享受偶遇的惊喜。", v: "P" }] }
+    ];
+
+    const heroes = {
+        "ESTP": { n: "杰克船长", m: "加勒比海盗", d: "你是混乱中起舞的乐子人！规则对你来说就是用来打破的。你极度聪明且灵活，哪怕身陷绝境也能靠直觉和勇气脱身。" },
+        "ENTP": { n: "死侍", m: "死侍", d: "你是打破第四面墙的疯子！幽默是你对抗荒诞世界的武器。你讨厌爹味说教，拒绝一切无聊的规矩。做一个迷人的混蛋吧！" },
+        "ESFP": { n: "杰克", m: "泰坦尼克号", d: "你是永远热血浪漫的体验派！“享受每一天”是你的座右铭。你不喜欢被世俗定义，为了热爱的事物敢于奋不顾身。" },
+        "ENFP": { n: "芭比", m: "芭比", d: "你是从完美世界觉醒的探险家！你充满活力与善意，但正面临“存在主义危机”，你在寻找那个真实、不完美的自己。" },
+        "INTP": { n: "尼奥", m: "黑客帝国", d: "你是看破虚假世界的觉醒者！你话不多，但内核极强。你讨厌盲从，只要你接下“红色药丸”，真相就无法再被掩盖。" },
+        "ISTP": { n: "里昂", m: "这个杀手不太冷", d: "你拥有极高的专业素养与执行力。你沉默、内敛，比起言语更相信自己的感官和技能。在冷酷的生存法则下，你保留着一份极其纯粹的温柔。" },
+        "ISFP": { n: "哈利·波特", m: "哈利·波特", d: "你是逆境中爆发的隐忍英雄！你从不求名利，但当危险逼近，你内心的善良和勇气是你最强大的魔法。" },
+        "INFP": { n: "艾米丽", m: "天使爱美丽", d: "你是拥有奇妙宇宙的治愈系！心思极其细腻，脑海里装满了天马行空的幻想。你用独特的方式默默治愈这个世界。" },
+        "INTJ": { n: "卷福", m: "神探夏洛克", d: "你是绝对理智的高智商大佬！逻辑和真相是你的王道。你有一眼看穿本质的洞察力，但请记得对凡人温柔一点。" },
+        "ENTJ": { n: "米兰达", m: "穿普拉达的女王", d: "你是天生的掌控者和战略家。你追求卓越，无法容忍平庸和借口。在你的世界里，高效和结果永远排在第一位。" },
+        "ISTJ": { n: "凯特尼斯", m: "饥饿游戏", d: "你是极度可靠的生存孤狼！务实、坚强，讨厌虚伪。只要有人被你划入保护圈，你会拼尽全力为他们战斗。" },
+        "ISFJ": { n: "美国队长", m: "复仇者联盟", d: "你是团队的灵魂支柱。你守旧、忠诚且极具责任感。比起个人的辉煌，你更看重集体的利益和内心永恒的正义准则。" },
+        "ESTJ": { n: "安迪", m: "穿普拉达的女王", d: "你是进化中的职场大女主！适应力极强，能高效搞定任何烂摊子。现实主义是你的武器，你会成为掌控人生的女王。" },
+        "ENFJ": { n: "伊丽莎白", m: "傲慢与偏见", d: "你是清醒独立的智性魅力者！你有坚定的精神内核，绝不委曲求全。你的魅力来自于看透偏见的锐利与真诚。" },
+        "INFJ": { n: "蝙蝠侠", m: "黑暗骑士", d: "你是黑暗中的理想主义者。你拥有复杂的内心世界和极其坚定的道德边界。哪怕不被理解，哪怕身处混沌，你依然会为了守护心中的秩序而选择孤独前行。" },
+        "ESFJ": { n: "胡迪", m: "玩具总动员", d: "你是最受欢迎的守护者。你热衷于维护小团体的秩序与和谐，对朋友极度忠诚。你享受被需要的感觉，并为此不辞辛劳。" }
+    };
+
+    let cur = 0;
+    let score = { E:0, I:0, S:0, N:0, T:0, F:0, J:0, P:0 };
+
+    function start() { document.getElementById('start-page').classList.add('hidden'); document.getElementById('q-page').classList.remove('hidden'); showQ(); }
+    
+    function showQ() {
+        const q = questions[cur];
+        document.getElementById('q-idx').innerText = `${cur+1 < 10 ? '0'+(cur+1) : cur+1} / 20`;
+        document.getElementById('p-fill').style.width = `${((cur)/20)*100}%`;
+        document.getElementById('q-title').innerText = q.t;
+        const opts = document.getElementById('opts');
+        opts.innerHTML = '';
+        q.o.forEach(opt => {
+            const b = document.createElement('button');
+            b.className = 'option-btn';
+            b.innerText = opt.n;
+            b.onclick = () => { score[opt.v]++; if(++cur<20) showQ(); else result(); };
+            opts.appendChild(b);
+        });
+    }
+
+    function result() {
+        document.getElementById('q-page').classList.add('hidden');
+        document.getElementById('r-page').classList.remove('hidden');
+        const mbti = (score.E>score.I?'E':'I')+(score.S>score.N?'S':'N')+(score.T>score.F?'T':'F')+(score.J>score.P?'J':'P');
+        const h = heroes[mbti];
+        
+        // 顶部标签显示电影名称
+        document.getElementById('r-movie').innerText = h.m;
+        // 中间大标题只显示主角名
+        document.getElementById('result-title').innerText = h.n;
+        // 描述
+        document.getElementById('result-desc').innerHTML = h.d;
+    }
+</script>
+
+</body>
+</html>
