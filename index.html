@@ -3,44 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>电影主角人格测试</title>
+    <title>电影主角人格测试 · Cinematic Soul Test</title>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
-        :root { --bg: #07060b; --t1: #ede4d3; --t2: #9e9282; --t3: #5c5448; --gold: #c9a84c; --accent: #d4405a; }
+        :root {
+            /* 明显的复古皮革棕色系 */
+            --bg-dark: #2c1e16;       /* 深咖啡/深棕色背景 */
+            --bg-card: #3e2b1f;       /* 卡片较浅的棕色 */
+            --bg-hover: #4e382a;      /* 悬停时的亮棕色 */
+            --t-main: #f4ebd8;        /* 羊皮纸暖白色 */
+            --t-sub: #cbb9a1;         /* 浅咖色辅助文字 */
+            --t-dim: #96836d;         /* 暗色文字 */
+            --accent: #d65d21;        /* 焦橙色/琥珀色 */
+            --accent-dim: rgba(214, 93, 33, 0.2);
+            --border: #5a3f2e;        /* 边框棕色 */
+        }
+
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Noto Serif SC', serif; background: var(--bg); color: var(--t1); min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-        body::after { content: ''; position: fixed; inset: 0; opacity: .03; pointer-events: none; z-index: 9999; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: var(--bg-dark);
+            color: var(--t-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 胶片噪点纹理 */
+        body::after {
+            content: ''; position: fixed; inset: 0; opacity: 0.05; pointer-events: none; z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
         .scr { display: none; min-height: 100vh; flex-direction: column; }
         .scr.on { display: flex; }
-        @keyframes up { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
-        .anim-up { animation: up .9s cubic-bezier(.22,1,.36,1) both; }
-        #s-start { align-items: center; justify-content: center; text-align: center; padding: 48px 24px; background: linear-gradient(175deg, #0a0810 0%, #160a16 100%); }
-        .st { font-size: clamp(26px, 7vw, 40px); font-weight: 700; letter-spacing: 5px; margin-bottom: 8px; background: linear-gradient(135deg, var(--t1), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .ss { font-family: 'Playfair Display', serif; font-style: italic; font-size: 13px; color: var(--t3); letter-spacing: 5px; margin-bottom: 40px; }
-        .sb { background: 0 0; border: 1px solid rgba(237,228,211,.2); color: var(--t1); padding: 17px 60px; font-size: 15px; letter-spacing: 5px; cursor: pointer; transition: all .5s; position: relative; overflow: hidden; z-index: 10; }
-        .sb:hover { border-color: var(--gold); letter-spacing: 8px; }
-        .qh { padding: 16px 20px; position: sticky; top: 0; background: rgba(10,8,16,.88); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(237,228,211,.04); z-index: 100; }
-        .qp { display: flex; align-items: center; gap: 12px; }
-        .q-back { background: rgba(237,228,211,.04); border: 1px solid rgba(237,228,211,.08); color: var(--t2); font-size: 18px; cursor: pointer; padding: 4px 12px; border-radius: 2px; }
-        .q-back:hover { color: var(--gold); border-color: var(--gold); }
-        .qb { flex: 1; height: 2px; background: rgba(237,228,211,.07); }
-        .qf { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width .4s; }
-        .qn { font-size: 11px; color: var(--t3); font-family: monospace; min-width: 45px; text-align: right; }
-        .qy { padding: 32px 18px; max-width: 600px; margin: 0 auto; width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: center; }
-        .qt { font-size: clamp(17px, 4.5vw, 20px); line-height: 1.7; margin-bottom: 32px; text-align: center; font-weight: 600; }
-        .qx { width: 100%; background: rgba(237,228,211,.025); border: 1px solid rgba(237,228,211,.06); color: var(--t2); padding: 18px; font-size: 15px; line-height: 1.6; text-align: left; cursor: pointer; margin-bottom: 12px; transition: all .3s; }
-        .qx:hover { background: rgba(237,228,211,.05); border-color: rgba(237,228,211,.2); color: var(--t1); }
-        .rw { max-width: 600px; margin: 0 auto; padding: 48px 20px 80px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .anim-up { animation: fadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+        /* ================= 开始页 ================= */
+        #s-start { align-items: center; justify-content: center; text-align: center; padding: 48px 24px; background: radial-gradient(circle at 50% 30%, #3e2b1f 0%, #2c1e16 100%); }
+        .st { font-size: clamp(28px, 8vw, 42px); font-weight: 700; letter-spacing: 4px; margin-bottom: 12px; color: var(--t-main); text-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+        .ss { font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: var(--accent); letter-spacing: 4px; margin-bottom: 40px; }
+        
+        .sb {
+            background: var(--accent); color: #fff;
+            padding: 16px 50px; font-size: 16px; font-weight: 700; letter-spacing: 4px; 
+            cursor: pointer; transition: all 0.3s; border: none; border-radius: 40px;
+            box-shadow: 0 8px 20px rgba(214, 93, 33, 0.3);
+            position: relative; z-index: 10;
+        }
+        .sb:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(214, 93, 33, 0.5); }
+
+        /* ================= 答题页顶部栏 ================= */
+        .qh { 
+            padding: 18px 20px; position: sticky; top: 0; z-index: 100;
+            background: rgba(44, 30, 22, 0.95); backdrop-filter: blur(10px); 
+            border-bottom: 1px dashed var(--border); 
+        }
+        .qp { display: flex; align-items: center; gap: 15px; max-width: 600px; margin: 0 auto; }
+        
+        .q-back { 
+            background: var(--bg-card); border: 1px solid var(--border); color: var(--t-sub); 
+            font-size: 18px; cursor: pointer; width: 36px; height: 36px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; transition: 0.3s;
+        }
+        .q-back:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+        
+        .qb { flex: 1; height: 4px; background: rgba(0,0,0,0.3); border-radius: 2px; overflow: hidden; border: 1px solid var(--border); }
+        .qf { height: 100%; background: var(--accent); box-shadow: 0 0 10px var(--accent); transition: width 0.4s ease; }
+        .qn { font-size: 11px; color: var(--accent); font-family: monospace; font-weight: 700; letter-spacing: 1px; min-width: 60px; text-align: right; }
+        
+        /* ================= 答题区 ================= */
+        .qy { padding: 40px 20px; max-width: 540px; margin: 0 auto; width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .qt { font-size: clamp(17px, 4.5vw, 21px); line-height: 1.8; margin-bottom: 36px; text-align: justify; font-weight: 700; color: var(--t-main); }
+        
+        .qx {
+            width: 100%; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            color: var(--t-sub); padding: 20px 22px; font-size: 15px; line-height: 1.6; text-align: left;
+            cursor: pointer; margin-bottom: 15px; transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .qx:hover { background: var(--bg-hover); border-color: var(--accent); color: var(--t-main); transform: translateY(-2px); }
+        .qx .letter { color: var(--t-dim); margin-right: 12px; font-family: 'Playfair Display', serif; font-weight: 700; font-style: italic; transition: 0.3s; }
+        .qx:hover .letter { color: var(--accent); }
+
+        /* ================= 结果页 ================= */
+        .rw { max-width: 540px; margin: 0 auto; padding: 50px 20px 80px; }
         .rh { text-align: center; margin-bottom: 36px; }
-        .rm { display: inline-block; padding: 4px 12px; border: 1px solid var(--t3); font-size: 11px; letter-spacing: 3px; color: var(--t3); margin-bottom: 16px; text-transform: uppercase; }
-        .rn { font-size: clamp(30px, 8vw, 42px); font-weight: 700; letter-spacing: 4px; margin-bottom: 8px; }
-        .rc { background: rgba(237,228,211,.02); border: 1px solid rgba(237,228,211,.05); padding: 28px; line-height: 2.1; font-size: 15px; color: #c4b69e; margin-bottom: 40px; text-align: justify; }
-        .radar-box { margin: 20px 0; display: flex; justify-content: center; background: radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%); }
-        .ra { display: flex; flex-direction: column; gap: 12px; align-items: center; }
-        .rb-main { width: 100%; max-width: 300px; padding: 16px; background: var(--gold); color: #000; border: none; font-weight: 700; letter-spacing: 4px; cursor: pointer; transition: .3s; }
-        .rb-sec { width: 100%; max-width: 300px; padding: 14px; background: transparent; border: 1px solid var(--t3); color: var(--t2); letter-spacing: 4px; cursor: pointer; transition: .3s; }
-        .rb-main:hover { opacity: .8; transform: translateY(-2px); }
+        
+        .rm { display: inline-block; padding: 6px 16px; background: var(--accent); border-radius: 4px; font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #fff; margin-bottom: 20px; text-transform: uppercase; box-shadow: 0 4px 12px rgba(214, 93, 33, 0.3); }
+        .rn { font-size: clamp(34px, 9vw, 46px); font-weight: 700; letter-spacing: 4px; margin-bottom: 6px; color: var(--t-main); }
+        
+        .rc { background: var(--bg-card); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 30px; margin-bottom: 45px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+        #result-desc { text-align: justify; line-height: 2.2; font-size: 14.5px; color: var(--t-sub); white-space: pre-wrap; letter-spacing: 0.5px; }
+        #result-desc strong { color: var(--t-main); display: block; margin-bottom: 14px; font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+
+        .radar-box { margin: 20px 0 40px; display: flex; justify-content: center; }
+        svg { width: 100%; max-width: 320px; filter: drop-shadow(0 0 15px rgba(214, 93, 33, 0.15)); }
+        
+        .ra { display: flex; flex-direction: column; gap: 15px; align-items: center; }
+        .rb-main { width: 100%; max-width: 320px; padding: 18px; background: var(--accent); color: #fff; border: none; border-radius: 40px; font-weight: 700; letter-spacing: 4px; cursor: pointer; transition: .3s; box-shadow: 0 8px 20px rgba(214, 93, 33, 0.3); }
+        .rb-sec { width: 100%; max-width: 320px; padding: 16px; background: transparent; border: 1px solid var(--t-dim); border-radius: 40px; color: var(--t-sub); letter-spacing: 4px; cursor: pointer; transition: .3s; }
+        .rb-main:hover, .rb-sec:hover { opacity: .9; transform: translateY(-2px); }
+        .rb-sec:hover { border-color: var(--t-main); color: var(--t-main); }
         .hidden { display: none !important; }
     </style>
 </head>
@@ -48,23 +115,25 @@
 
 <div class="scr on" id="s-start">
     <div class="sw anim-up">
-        <div style="font-size: 48px; margin-bottom: 20px;">🎭</div>
+        <div style="font-size: 52px; margin-bottom: 15px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));">🎬</div>
         <h1 class="st">电影主角人格测试</h1>
-        <p class="ss">Movie Protagonist Test</p>
-        <p style="font-size: 15px; color: var(--t2); line-height: 2.2; margin-bottom: 48px;">
+        <p class="ss">Cinematic Soul Test</p>
+        <p style="font-size: 15px; color: var(--t-sub); line-height: 2.2; margin-bottom: 50px;">
             如果生活是一场无法回放的电影<br>在那些极端的抉择瞬间<br>你的灵魂会投射在谁的身上？
         </p>
-        <button class="sb" id="btn-go"><span>开 始 测 试</span></button>
-        <p style="color: var(--t3); font-size: 10px; margin-top: 40px; letter-spacing: 3px; font-family: monospace;">20 SCENARIOS · SIX DIMENSIONS</p>
+        <!-- 修复点击问题：使用直接的 onclick 事件 -->
+        <button class="sb" onclick="startTest()">开启剧本</button>
+        <p style="color: var(--t-dim); font-size: 10px; margin-top: 45px; letter-spacing: 3px; font-family: monospace;">20 SCENARIOS · 4D ALGORITHM</p>
     </div>
 </div>
 
 <div class="scr" id="s-quiz">
     <div class="qh">
         <div class="qp">
-            <button class="q-back" id="btn-back">‹</button>
+            <!-- 修复点击问题：使用直接的 onclick 事件 -->
+            <button class="q-back" id="btn-back" onclick="backQuestion()">⟵</button>
             <div class="qb"><div class="qf" id="q-fill"></div></div>
-            <span class="qn" id="q-num">01 / 20</span>
+            <span class="qn" id="q-num">SCENE 01</span>
         </div>
     </div>
     <div class="qy anim-up">
@@ -78,158 +147,158 @@
 </div>
 
 <script>
-// 1. 数据定义
+// 1. 英雄图谱定义 [外向E, 理性T, 随性O, 暗黑D] 
 const HEROES = [
-    { n: "杰克船长", m: "加勒比海盗", v: [1, 0, 0, 0, 1, 1], d: "你是混乱中起舞的乐子人！规则对你来说就是用来打破的。你极度聪明且灵活，哪怕身陷绝境也能靠直觉和勇气脱身。" },
-    { n: "死侍", m: "死侍", v: [1, 0, 1, 0, 1, 1], d: "你是打破第四面墙的疯子！幽默是你对抗荒诞世界的武器。你讨厌说教，拒绝一切无聊的规矩。做一个迷人的反派吧！" },
-    { n: "杰克", m: "泰坦尼克号", v: [1, 1, 1, 0, 1, 0], d: "你是永远热血浪漫的体验派！“享受每一天”是你的座右铭。你不喜欢被世俗定义，为了热爱的事物敢于奋不顾身，生命在你手中是极致的燃烧。" },
-    { n: "芭比", m: "芭比", v: [1, 1, 1, 1, 1, 0], d: "你是从完美世界觉醒的探险家！你充满活力与善意，在寻找真实的自己的旅途中，你拥有改变规则的力量。" },
-    { n: "胡迪", m: "玩具总动员", v: [1, 1, 0, 1, 0, 0], d: "你是最受欢迎的守护者。你热衷于维护秩序，对朋友极度忠诚。你享受被需要的感觉，并为此不辞辛劳。" },
-    { n: "米兰达", m: "穿普拉达的女王", v: [1, 0, 0, 1, 1, 1], d: "天生的掌控者和战略家。你追求卓越，无法容忍平庸。在你的世界里，高效和结果永远排在第一位。" },
-    { n: "伊丽莎白", m: "傲慢与偏见", v: [1, 1, 0, 1, 1, 0], d: "清醒独立的智性反抗者。你有坚定的精神内核，绝不委曲求全。你的魅力来自于对真诚的坚持。" },
-    { n: "安迪", m: "穿普拉达的女王", v: [1, 1, 1, 1, 0, 0], d: "进化中的职场实干家。适应力极强，能高效搞定任何烂摊子。现实主义是你的武器，你会成为掌控人生的主角。" },
-    { n: "艾米丽", m: "天使爱美丽", v: [0, 1, 1, 0, 1, 0], d: "拥有奇妙宇宙的治愈系。心思极其细腻，脑海里装满了天马行空的幻想。你用独特的方式修正着世界。" },
-    { n: "蝙蝠侠", m: "黑暗骑士", v: [0, 0, 0, 1, 0, 0], d: "黑暗中的意志化身。你拥有极其坚定的道德边界和孤独的英雄主义。哪怕不被理解，你也会选择隐忍前行。" },
-    { n: "卷福", m: "神探夏洛克", v: [0, 0, 0, 1, 1, 1], d: "绝对理智的高智商大佬。逻辑和真相是你的王道。你有一眼看穿本质的洞察力，但偶尔也需要一点温情。" },
-    { n: "里昂", m: "这个杀手不太冷", v: [0, 1, 0, 1, 0, 1], d: "专业且克制的行动派。沉默、内敛。在冷酷的生存法则下，你保留着一份极其纯粹的温柔。" },
-    { n: "哈利·波特", m: "哈利·波特", v: [0, 1, 1, 1, 0, 0], d: "逆境中爆发的隐忍英雄。你从不求名利，你内心的善良和对同伴的守护是你最强大的魔法。" },
-    { n: "凯特尼斯", m: "饥饿游戏", v: [1, 0, 0, 1, 0, 0], d: "极度可靠的生存孤狼！务实、坚强，讨厌虚伪。只要有人被你划入保护圈，你会拼尽全力为他们战斗。" },
-    { n: "尼奥", m: "黑客帝国", v: [0, 0, 1, 0, 1, 1], d: "看破虚假世界的觉醒者。你话不多，但内核极强。只要你决定接下“红色药丸”，真相就无法再被掩盖。" },
-    { n: "美国队长", m: "复仇者联盟", v: [0, 1, 0, 1, 0, 0], d: "旧时代的正义支柱。你忠诚且极具责任感。你更看重集体的利益和内心永恒的正义准则。" }
+    { n: "杰克船长", m: "加勒比海盗", v: [1, 1, 1, 1], d: "<strong>你是加勒比海上那阵最不羁的风。</strong>\n你精于算计、是个纯粹的实用主义者。你用疯癫和混乱作伪装，在嬉笑怒骂间操控着局势。你的道德准则像潮汐一样流动，因为你明白，自由就是不被任何规则定义。" },
+    { n: "钢铁侠", m: "复仇者联盟", v: [1, 1, 1, 0], d: "<strong>你是戴着玩世不恭面具的救世主。</strong>\n你享受聚光灯，拥有降维打击般的科技头脑，从不按套路出牌。虽然你嘴上不饶人，但你的底色是极其沉重的责任感。在灾难面前，你绝对理智的终点，是毫不犹豫的自我牺牲。" },
+    { n: "米兰达", m: "穿普拉达的女王", v: [1, 1, 0, 1], d: "<strong>你是权力巅峰上冷冽的艺术品。</strong>\n你追求极致的卓越，将所有人际关系都量化为筹码。你不需要被理解，只需要被绝对执行。你的冷酷源于无人能及的高度，在你的精密秩序里，平庸就是原罪。" },
+    { n: "安迪", m: "穿普拉达的女王", v: [1, 1, 0, 0], d: "<strong>你是水泥丛林里飞速进化的实干家。</strong>\n你拥有极强的社会适应力，能完美融入严苛的秩序并借此向上攀爬。但你最可贵的是：当你终于拥有了掌控一切的权力时，你依然能保持清醒，坚守内心的道德底线。" },
+    { n: "死侍", m: "死侍", v: [1, 0, 1, 1], d: "<strong>你是敢于撕碎剧本的反英雄。</strong>\n你拥有剧烈的情感振幅，却习惯用荤段子掩盖伤痕。你拒绝一切平庸的规矩，是一个游走在正邪边界的“混乱乐子人”。你不在乎世界毁灭，只在乎你在乎的人。" },
+    { n: "杰克", m: "泰坦尼克号", v: [1, 0, 1, 0], d: "<strong>你是永远活在黎明前的流浪艺术家。</strong>\n你热情奔放，相信生命是一份不应被浪费的礼物。你敢于在等级森严的世界里烧掉所有的筹码去换取一个瞬间。你的生命不仅活在当下，你本身就是光。" },
+    { n: "克鲁拉", m: "黑白魔女", v: [1, 0, 0, 1], d: "<strong>你是踩着高跟鞋归来的复仇女王。</strong>\n你所有的行为都被强烈的恨意与情感驱动，但你没有歇斯底里。你用极其严密、自律的计划建立了自己的帝国。你华丽、高傲，绝不内耗，谁挡你的路，谁就会被撕碎。" },
+    { n: "芭比", m: "芭比", v: [1, 0, 0, 0], d: "<strong>你是从完美幻象中睁开眼的觉醒者。</strong>\n你温柔且坚定，在乎所有人的感受，热爱充满秩序的日常。当你从他人的期待中剥离出真实的自我时，即便真实世界充满了眼泪，你依然选择穿上平底鞋勇敢走向它。" },
+    { n: "卷福", m: "神探夏洛克", v: [0, 1, 1, 1], d: "<strong>你是住在逻辑神殿里的孤僻天才。</strong>\n人类的感情对你来说是劣质的干扰项。你傲慢且自私，将整个伦敦当作你大脑运作的游乐场。你追求真相并非出于正义，而是为了打发无聊。你确实有傲慢的资本。" },
+    { n: "尼奥", m: "黑客帝国", v: [0, 1, 1, 0], d: "<strong>你是看穿虚假代码的觉醒先知。</strong>\n你孤僻寡言，用程序员的极度理智察觉到了世界的荒谬。你不受任何物理或世俗规则的束缚，在虚实交织的战场上，用近乎神性的冷静，孤独地为全人类的自由而战。" },
+    { n: "里昂", m: "这个杀手不太冷", v: [0, 1, 0, 1], d: "<strong>你是冷酷法则下培育出的一株银皇后。</strong>\n你专业、极简且绝对克制。你用最简单的逻辑处理最复杂的杀戮，比起言语，更相信手中的工具。但在那份冰冷的职业素养下，你保留了一份极其纯粹的温柔。" },
+    { n: "蝙蝠侠", m: "黑暗骑士", v: [0, 1, 0, 0], d: "<strong>你是吞噬恐惧、守护黑夜的修道士。</strong>\n你将自己锻造成一件冰冷的兵器，压抑情绪，依靠顶级的战术逻辑行事。你给自己戴上了极其严苛的道德镣铐，哪怕背负所有污名，也要做这个城市最绝望的守门人。" },
+    { n: "小丑", m: "小丑", v: [0, 0, 1, 1], d: "<strong>你是被社会碾碎后重生的混乱代理人。</strong>\n你内心极度渴望被爱，却被无尽的痛苦吞噬。你没有计划，全凭极端的情绪宣泄行事。当底线彻底崩溃，你将内心的深渊化作了嘲笑整个虚伪世界的狂舞。" },
+    { n: "艾米丽", m: "天使爱美丽", v: [0, 0, 1, 0], d: "<strong>你是用脑洞暗中修正世界的温柔女巫。</strong>\n你安静内向，却在脑海里构建了一个庞大的彩色宇宙。你心思细腻到了极致，热衷于策划一场场匿名的奇遇。你用古灵精怪的方式，悄悄操控着这个世界的美好。" },
+    { n: "斯内普", m: "哈利·波特", v: [0, 0, 0, 1], d: "<strong>你是被深情与执念终身折磨的潜伏者。</strong>\n你深沉、刻薄，内心被极端的爱与恨反复撕扯。为了那个不可告人的秘密，你用冰冷和苛刻的规矩将自己严密包裹，不惜成为所有人眼中的恶魔。你的底色是悲怆。" },
+    { n: "凯特尼斯", m: "饥饿游戏", v: [0, 0, 0, 0], d: "<strong>你是荒野中为了生存拉开的长弓。</strong>\n你防备心极强，不爱出风头。你所有的行动力和纪律性，都只为了保护深爱的同伴。你痛恨被系统掌控，不需要领袖的光环，你只是一个在残酷博弈中死守良知的幸存者。" }
 ];
 
-const TL = ["外向性", "亲和性", "神经质", "尽责性", "经验开放", "暗黑性"];
+const TL = ["社交能量(外)", "决策逻辑(理)", "处事方式(随)", "道德底色(黑)"];
 
+// 2. 高精度浮点题库
 const QUESTIONS = [
-    { t: "1. 参加一个必须戴面具的神秘晚宴，你被告知今晚会有一个人被“公开处刑”，你的反应是：", o: [
-        { n: "兴奋地在人群中穿梭，试图提前锁定那个倒霉蛋是谁。", v: [1, 0, 0, 0, 1, 1] },
-        { n: "保持警惕，紧靠出口观察每一个人，随时准备离场。", v: [0, 0, 1, 1, 0, 0] },
-        { n: "寻找那个看起来最局促不安的人，尝试给ta一点安慰。", v: [0, 1, 1, 0, 0, 0] },
-        { n: "默默观察流程漏洞，思考如果我是策划者该如何改进。", v: [0, 0, 0, 1, 1, 0] }
+    { t: "1. 假如能获得一个超能力，你会选择：", o: [
+        { n: "一键切换全场背景音乐，掌控众人的情绪节奏。", v: [1.0, 0.3, 1.0, 0.7] },
+        { n: "让周围人对我的话绝对信服三分钟，方便解决争端。", v: [0.7, 0.7, 0.3, 1.0] },
+        { n: "拥有一件能隐身的斗篷，随时从人群中消失。", v: [0.0, 0.5, 0.6, 0.0] },
+        { n: "不用和ta交流，就能一眼看穿别人脑中的想法。", v: [0.0, 0.5, 0.3, 0.4] }
     ]},
-    { t: "2. 你在书店翻到一本印有你照片的自传，但写着那是关于“30年后已故的你”，你会：", o: [
-        { n: "直接翻到最后几页，看看死因和遗产分配。", v: [0, 0, 0, 1, 0, 1] },
-        { n: "感到背脊发凉，立刻放回原处，假装从未见过。", v: [0, 1, 1, 0, 0, 0] },
-        { n: "买下它研读，试图搞清楚自己未来可能犯的错。", v: [0, 0, 0, 1, 1, 0] },
-        { n: "觉得是整蛊视频，开始寻找店里的隐藏摄像头。", v: [1, 0, 0, 0, 1, 0] }
+    { t: "2. 出席的晚宴突然停电了，你会干嘛？", o: [
+        { n: "大声讲鬼故事或开玩笑，把周围人逗乐。", v: [1.0, 0.3, 0.7, 0.2] },
+        { n: "退到离出口最近的角落，默默观察慌乱的人群。", v: [0.3, 1.0, 0.5, 0.7] },
+        { n: "组织大家打开手机手电筒，维持现场秩序。", v: [0.7, 1.0, 0.0, 0.0] },
+        { n: "趁黑悄悄溜走，提前回家享受清净。", v: [0.0, 0.3, 0.7, 0.5] }
     ]},
-    { t: "3. 进电梯发现里面只有那个刚和你吵过大架的同事，你会：", o: [
-        { n: "当ta不存在，直接拿出手机旁若无人的回消息。", v: [0, 0, 0, 1, 0, 1] },
-        { n: "主动打破僵局：“刚才的事，我也有不对的地方。”", v: [1, 1, 0, 0, 0, 0] },
-        { n: "盯着跳动的数字，心里反思刚才没发挥好的措辞。", v: [0, 0, 1, 0, 1, 0] },
-        { n: "盯着对方，直到对方先不好意思地低下头。", v: [1, 0, 1, 0, 0, 1] }
+    { t: "3. 经历重大情绪崩溃（失恋/失业）后：", o: [
+        { n: "找最信任的人疯狂倾诉，需要ta的反馈和支持。", v: [0.7, 0.0, 0.3, 0.3] },
+        { n: "去陌生的餐厅暴饮暴食，不想理任何熟人。", v: [0.3, 0.3, 0.7, 0.5] },
+        { n: "立刻把朋友全叫出来，去酒吧喝到断片。", v: [1.0, 0.3, 1.0, 0.5] },
+        { n: "把自己反锁在房间拉上窗帘，切断一切通讯。", v: [0.0, 0.7, 0.0, 0.5] }
     ]},
-    { t: "4. 你正准备休息，朋友突然来电：“我弄到了两张明天去南极的票，但得现在收拾行李。”", o: [
-        { n: "“你有病吧？”但五分钟后已经把箱子塞得满满当当。", v: [1, 0, 1, 0, 1, 1] },
-        { n: "坚决拒绝。没有任何准备就出发是极度不负责任的行为。", v: [0, 0, 0, 1, 0, 0] },
-        { n: "先问清楚票是怎么来的，会不会是某种新型诈骗。", v: [0, 0, 0, 1, 1, 0] },
-        { n: "犹豫不决，反复纠结明天原本要处理的那些琐事。", v: [0, 1, 1, 0, 0, 0] }
+    { t: "4. 收到陌生短信：“快跑，他们来了。”", o: [
+        { n: "立刻打回去质问对方是谁，掌握主动权。", v: [0.7, 1.0, 0.3, 0.6] },
+        { n: "回：“正好，老子等很久了”，然后截图发个抽象朋友圈。", v: [1.0, 0.5, 1.0, 0.7] },
+        { n: "不回，在脑海飞速盘点最近是不是得罪了谁。", v: [0.3, 1.0, 0.3, 0.2] },
+        { n: "直接拉黑，一整天都保持极高的警惕和沉默。", v: [0.0, 0.7, 0.0, 0.3] }
     ]},
-    { t: "5. 如果有个可以定制完美伴侣的AI，代价是你必须共享你所有不为人知的阴暗想法：", o: [
-        { n: "成交。只要结果是幸福的，隐私并不重要。", v: [1, 0, 1, 0, 1, 1] },
-        { n: "拒绝。这种建立在绝对监控上的关系太惊悚了。", v: [0, 0, 0, 1, 0, 0] },
-        { n: "我会尝试输入一些假想法来测试这个AI的底线。", v: [0, 0, 0, 1, 1, 1] },
-        { n: "犹豫，我想知道这些阴暗想法会被谁看到。", v: [0, 1, 0, 1, 0, 0] }
+    { t: "5. 关于“与人沟通”，你最真实的感受：", o: [
+        { n: "更喜欢听，偶尔精准地补上一刀或总结一句。", v: [0.3, 1.0, 0.5, 0.7] },
+        { n: "沟通是获取能量的方式，不说话就会枯萎。", v: [1.0, 0.5, 0.7, 0.5] },
+        { n: "我喜欢主导对话节奏，把想法灌输给别人。", v: [0.7, 1.0, 0.3, 1.0] },
+        { n: "大多对话无效且消耗能量，能发文字绝不开口。", v: [0.0, 0.7, 0.0, 0.5] }
     ]},
-    { t: "6. 在深夜的十字路口，你看到一个醉汉在砸一辆豪车的玻璃，你会：", o: [
-        { n: "躲在暗处拍下证据，然后悄悄报警，绝不露面。", v: [0, 0, 0, 1, 0, 0] },
-        { n: "大声制止ta，并上前试图夺下ta手里的重物。", v: [1, 1, 0, 1, 0, 0] },
-        { n: "拍一段视频发动态，感叹一下世风日下。", v: [1, 0, 1, 0, 1, 1] },
-        { n: "当没看见，这种麻烦事绕着走才是生存之道。", v: [0, 0, 0, 1, 0, 1] }
+    { t: "6. 朋友因自己严重失误被开除了，哭着找你：", o: [
+        { n: "告知严重性，但也保证经济上需要可以借钱。", v: [0.7, 0.7, 0.3, 0.3] },
+        { n: "等ta哭完，拿纸帮ta复盘问题并规划找工作策略。", v: [0.3, 1.0, 0.0, 0.5] },
+        { n: "跟着大骂公司无情，提供绝对的情绪抚慰。", v: [0.7, 0.0, 1.0, 0.5] },
+        { n: "知道是ta错，但先买好吃的陪ta转移注意力。", v: [0.3, 0.0, 0.7, 0.3] }
     ]},
-    { t: "7. 餐厅服务员上错了菜，但那道菜看起来比你点的贵得多，你会：", o: [
-        { n: "礼貌提醒对方错了，坚持要换回我最初点的。", v: [0, 1, 0, 1, 0, 0] },
-        { n: "默默吃掉。既然是ta们的失误，那这就是我的运气。", v: [1, 0, 0, 0, 1, 1] },
-        { n: "纠结很久，怕服务员被扣钱，最后吃得不安稳。", v: [0, 1, 1, 0, 0, 0] },
-        { n: "叫来领班，以此为借口要求这顿饭打折。", v: [1, 0, 0, 1, 0, 1] }
+    { t: "7. 如果有一款和梦中情人一样的完美 AI 伴侣：", o: [
+        { n: "纠结。如果反馈太真实，怕自己分不清现实。", v: [0.3, 0.0, 0.5, 0.5] },
+        { n: "体验下，但清楚这只是工具，随时可以拔电源。", v: [0.7, 1.0, 0.7, 1.0] },
+        { n: "拒绝。没有真实灵魂和博弈的关系毫无价值。", v: [0.5, 1.0, 0.3, 0.3] },
+        { n: "接受。只要能让我感受被爱，是程序又如何。", v: [0.7, 0.0, 0.7, 0.3] }
     ]},
-    { t: "8. 明早有极其重要的面试/会议，关于闹钟你会：", o: [
-        { n: "只设一个。我对自己有绝对的掌控力，响了就起。", v: [0, 0, 0, 1, 0, 0] },
-        { n: "设三五个，提前一小时就开始循环折磨自己。", v: [0, 1, 1, 0, 0, 0] },
-        { n: "不设闹钟，但我可能整晚都睡不着，反复核对流程。", v: [0, 0, 1, 1, 0, 0] },
-        { n: "设好闹钟，顺便把衣服和早餐都提前摆放好。", v: [1, 1, 0, 1, 0, 0] }
+    { t: "8. 向天生失明的人描述“红色”，你倾向于：", o: [
+        { n: "告诉ta这是一种客观存在的物理光波长。", v: [0.5, 1.0, 0.0, 0.5] },
+        { n: "描述实感：滚烫的水、酸甜硬朗的苹果。", v: [0.5, 0.7, 0.7, 0.5] },
+        { n: "描述生理：心跳加速、血液涌上脸颊的感觉。", v: [0.5, 0.0, 0.3, 0.5] },
+        { n: "描述情感：热烈、愤怒、极致的爱与生命力。", v: [0.7, 0.0, 1.0, 0.5] }
     ]},
-    { t: "9. 你发现最好的朋友为了晋升，悄悄删掉了竞争对手的重要文件，你会：", o: [
-        { n: "严厉提醒ta后果，如果ta不收手，我会匿名揭发。", v: [0, 0, 0, 1, 0, 0] },
-        { n: "虽然不赞同，但会帮ta保守秘密，毕竟ta是我朋友。", v: [0, 1, 1, 0, 0, 0] },
-        { n: "告诉ta这事儿不稳，教ta一个更不留痕迹的办法。", v: [0, 0, 0, 1, 1, 1] },
-        { n: "心里感到鄙夷，但表面上依然恭喜ta成功上位。", v: [1, 0, 0, 0, 0, 1] }
+    { t: "9. 面对“牺牲1个无辜者救5个人”的电车难题：", o: [
+        { n: "拉拉杆。数学上的利益最大化是唯一标准。", v: [0.5, 1.0, 0.3, 0.7] },
+        { n: "即使内心折磨，为了大局理智依然会驱使我动手。", v: [0.5, 0.6, 0.0, 0.3] },
+        { n: "大概率下不去手，无法亲手终结眼前的1个人。", v: [0.5, 0.0, 0.7, 0.3] },
+        { n: "坚决不拉。生命不能计算，我没权剥夺他人生命。", v: [0.5, 0.7, 0.0, 0.0] }
     ]},
-    { t: "10. 如果世界末日明天就到，今晚你唯一的愿望是：", o: [
-        { n: "找一个没人的高处，静静看最后一晚的星空。", v: [0, 0, 1, 0, 1, 0] },
-        { n: "疯狂挥霍所有积蓄，把以前不敢做的事全做一遍。", v: [1, 0, 0, 0, 1, 1] },
-        { n: "陪在家人身边，像平时一样吃顿普通的晚饭。", v: [0, 1, 0, 1, 0, 0] },
-        { n: "去把那个一直看不顺眼的仇家揍一顿。", v: [1, 0, 1, 0, 0, 1] }
+    { t: "10. 一部电影让你深深震撼，通常是因为：", o: [
+        { n: "剧本严丝合缝，伏笔回收精妙，逻辑无破绽。", v: [0.5, 1.0, 0.0, 0.5] },
+        { n: "提出了极具颠覆性的哲学问题，引发深思。", v: [0.5, 1.0, 1.0, 0.5] },
+        { n: "角色仿佛平行时空的我，产生了极强代入感。", v: [0.3, 0.0, 0.5, 0.5] },
+        { n: "情感描绘太浓烈，让我在影院不可抑止地流泪。", v: [0.7, 0.0, 1.0, 0.5] }
     ]},
-    { t: "11. 旁边的陌生人突然靠在你肩膀上睡着了，还流了口水：", o: [
-        { n: "忍无可忍，立刻把ta推开，露出极度嫌恶的表情。", v: [1, 0, 1, 0, 0, 1] },
-        { n: "僵硬地一动不动，直到肩膀酸痛，心疼自己但不敢动。", v: [0, 1, 1, 0, 0, 0] },
-        { n: "温柔地把ta扶正，顺便在ta位置旁塞一张纸巾。", v: [0, 1, 0, 1, 0, 0] },
-        { n: "拿手机拍下来，发个动态调侃今天的离奇遭遇。", v: [1, 0, 0, 0, 1, 0] }
+    { t: "11. 魔法古董店允许你带走一件物品，你选：", o: [
+        { n: "一本记载全城所有随机意外的“混沌日记”。", v: [1.0, 0.7, 1.0, 0.7] },
+        { n: "一副能看透别人真实情绪颜色的眼镜。", v: [0.3, 0.3, 0.7, 0.7] },
+        { n: "一颗能绝对专注、屏蔽干扰的工作药丸。", v: [0.1, 1.0, 0.0, 0.3] },
+        { n: "一块能倒退一分钟、修正失误的怀表。", v: [0.5, 0.7, 0.0, 0.7] }
     ]},
-    { t: "12. 看着冰箱里剩下的半个柠檬、一块黄油和两颗蛋，你会：", o: [
-        { n: "直接全部扔掉，下楼买齐高级食材做一顿正餐。", v: [1, 0, 0, 1, 0, 0] },
-        { n: "随手乱煮，看看这种混乱组合能不能产生奇迹。", v: [1, 0, 1, 0, 1, 1] },
-        { n: "上网搜索“只有这三样能做什么”，坚持做完。", v: [0, 0, 0, 1, 1, 0] },
-        { n: "干脆不吃。这种残渣是对我胃部的侮辱。", v: [0, 0, 0, 1, 1, 1] }
+    { t: "12. 睡觉前朋友来电：“弄到两张明天去音乐节的票，走吗？”", o: [
+        { n: "“你有病吧？”但随后告知朋友自己要去。", v: [1.0, 0.3, 1.0, 0.5] },
+        { n: "确认下天气，觉得好玩就去了，衣服到了再买。", v: [0.7, 0.7, 0.7, 0.5] },
+        { n: "极度犹豫，因为我的明天已被各种待办填满。", v: [0.3, 0.7, 0.3, 0.5] },
+        { n: "坚决拒绝。这种打破节奏的计划会让我抓狂。", v: [0.0, 1.0, 0.0, 0.5] }
     ]},
-    { t: "13. 发现AI算力源自人脑意识且揭发会让全球数百万人受灾，你会：", o: [
-        { n: "隐藏真相。为了大多数人的生存，这种牺牲是必须的。", v: [0, 0, 0, 1, 1, 1] },
-        { n: "揭发真相。建立在剥削之上的文明本身就是邪恶。", v: [0, 1, 1, 1, 1, 0] },
-        { n: "尝试暗中改良系统，逐步用物理方案替换大脑。", v: [1, 1, 0, 1, 0, 0] },
-        { n: "感到极度痛苦但无力改变，选择离职逃避这一切。", v: [0, 1, 1, 0, 0, 0] }
+    { t: "13. 买了一个几百个零件的复杂宜家大柜子，你会：", o: [
+        { n: "说明书扔一边，凭直觉直接拼，不行再看一眼。", v: [0.7, 0.3, 1.0, 0.5] },
+        { n: "扫一眼说明书边看剧边拼，错了大不了拆了重来。", v: [0.7, 0.3, 0.7, 0.5] },
+        { n: "仔细看说明书，虽然偶尔分心，但基本按部就班。", v: [0.4, 0.7, 0.3, 0.5] },
+        { n: "先将几百个零件按大小整齐分类排好，再严格执行。", v: [0.4, 1.0, 0.0, 0.5] }
     ]},
-    { t: "14. 走在路上突然被一个路人指着大骂，说你长得像ta的前任：", o: [
-        { n: "一脸懵逼，但为了不惹事，低头快步走开。", v: [0, 0, 1, 0, 0, 0] },
-        { n: "觉得太搞笑了，拿出手机跟对方合个影发动态。", v: [1, 0, 1, 0, 1, 1] },
-        { n: "冷静分析对方情绪，并礼貌请ta去看心理医生。", v: [0, 0, 0, 1, 1, 1] },
-        { n: "对骂回去，甚至骂得比ta还要难听、更有创意。", v: [1, 0, 1, 0, 0, 1] }
+    { t: "14. 关于手机里的 App 布局和未读红点：", o: [
+        { n: "满屏红点，随便堆放，肌肉记忆能找到就行。", v: [0.7, 0.3, 1.0, 0.5] },
+        { n: "比较随意，找不到软件时只能靠搜索框。", v: [0.5, 0.5, 0.7, 0.5] },
+        { n: "看到红点有点心烦，时不时会去清理一下。", v: [0.4, 0.7, 0.3, 0.5] },
+        { n: "分门别类建好文件夹，绝无红点，壁纸极清爽。", v: [0.3, 1.0, 0.0, 0.5] }
     ]},
-    { t: "15. 朋友聚会非要每个人表演节目，轮到你了，你会：", o: [
-        { n: "大大方方上台，讲几个自黑的段子享受掌声。", v: [1, 1, 1, 0, 1, 0] },
-        { n: "局促不安，表演一个最敷衍的动作赶紧下台。", v: [0, 1, 1, 0, 0, 0] },
-        { n: "选一个难度极高、能确立我智力/社会地位的表演。", v: [0, 0, 0, 1, 1, 1] },
-        { n: "冷眼旁观，直到大家都忘了这回事最后蒙混过关。", v: [0, 0, 0, 0, 0, 0] }
+    { t: "15. 接到两周后要交的大项目，你的真实状态：", o: [
+        { n: "拖延到最后两晚，靠濒死感带来的肾上腺素狂肝。", v: [0.7, 0.3, 1.0, 0.5] },
+        { n: "脑子里很多天马行空的想法，但迟迟不想推进。", v: [0.5, 0.0, 1.0, 0.5] },
+        { n: "提前列大纲，虽偶尔摸鱼，但基本能按计划推进。", v: [0.5, 0.7, 0.3, 0.5] },
+        { n: "拆解到每天严格执行，极度讨厌临近期限的失控感。", v: [0.4, 1.0, 0.0, 0.5] }
     ]},
-    { t: "16. 发现有人在社交平台上疯狂模仿你的生活方式，你会：", o: [
-        { n: "觉得有趣，甚至去调侃ta，觉得这是一种认可。", v: [1, 0, 1, 0, 1, 1] },
-        { n: "感到被冒犯，立即拉黑或公开阴阳怪气ta。", v: [1, 1, 0, 1, 1, 0] },
-        { n: "完全无视。只要我不看，这事儿就不存在。", v: [0, 0, 0, 1, 0, 0] },
-        { n: "感到惶恐，开始反思自己是不是暴露了太多隐私。", v: [0, 1, 1, 1, 0, 0] }
+    { t: "16. 发现跨国银行漏洞，可每天无痕转走几百元积攒巨款且不被发现：", o: [
+        { n: "转。剥削吸血资本来充实口袋，资本家的钱不拿白不拿。", v: [0.6, 1.0, 0.7, 1.0] },
+        { n: "转出来一部分自己留，一部分捐穷人，心安理得。", v: [0.5, 0.3, 0.7, 0.7] },
+        { n: "有邪念但不敢动手，怕一旦跨过底线无法回头。", v: [0.5, 0.3, 0.3, 0.3] },
+        { n: "绝对拒绝。写一封匿名邮件提醒银行修复漏洞。", v: [0.5, 1.0, 0.0, 0.0] }
     ]},
-    { t: "17. 老板提出极蠢方案且只有指出错误才有奖金，你会：", o: [
-        { n: "逻辑清晰地指出错误。我看重真相与应得的奖励。", v: [1, 0, 0, 1, 1, 1] },
-        { n: "私下委婉提醒。虽然想要钱，但我更看重和谐。", v: [1, 1, 0, 1, 1, 0] },
-        { n: "指出一部分面子给足，在奖金和人情间平衡。", v: [1, 1, 1, 1, 0, 0] },
-        { n: "看着别人去说，自己默默观察老板的反应。", v: [0, 0, 0, 1, 1, 1] }
+    { t: "17. 发现交往多年的对象劈腿的绝对铁证：", o: [
+        { n: "不动声色暗中收集把柄，利益最大化时摊牌让其净身出户。", v: [0.4, 1.0, 0.0, 1.0] },
+        { n: "火速冷酷地切断联系，计算沉没成本并及时止损。", v: [0.3, 1.0, 0.7, 0.7] },
+        { n: "痛苦但依然约出来当面质问，想要一个“为什么”。", v: [0.7, 0.0, 0.3, 0.3] },
+        { n: "反思自己哪里不好，或被对方眼泪打动陷入纠结。", v: [0.1, 0.0, 1.0, 0.3] }
     ]},
-    { t: "18. 在荒岛发现一本日记写着你的名字和今天来这里的全过程：", o: [
-        { n: "立刻全岛搜索，看是不是有隐秘摄像头或实验场。", v: [0, 0, 1, 0, 1, 1] },
-        { n: "感到极度恐惧，开始祈祷这不是某种超自然现象。", v: [0, 1, 1, 1, 0, 0] },
-        { n: "觉得有趣，开始在后面续写我打算做什么。", v: [1, 0, 0, 0, 1, 1] },
-        { n: "分析纸质和笔迹，试图推断出作者的性格和目的。", v: [0, 0, 0, 1, 1, 1] }
+    { t: "18. 好友为晋升悄悄毁掉了竞争对手的心血：", o: [
+        { n: "告诉ta做得太糙，教ta一个更阴狠不留痕迹的补救法。", v: [0.7, 1.0, 0.7, 1.0] },
+        { n: "假装不知道，甚至在心底有些佩服ta的手段。", v: [0.3, 0.7, 0.7, 0.7] },
+        { n: "虽三观不合，但因为是朋友，还是会帮ta保守秘密。", v: [0.3, 0.0, 0.3, 0.3] },
+        { n: "严厉警告ta，不知悔改就会选择匿名向受害者揭发。", v: [0.7, 1.0, 0.0, 0.0] }
     ]},
-    { t: "19. 假如你突然成了亿万富翁，你第一件事会做：", o: [
-        { n: "匿名给每一个曾经帮过我的人寄去一笔巨款。", v: [0, 1, 0, 1, 0, 0] },
-        { n: "雇一批团队，把那些曾经欺负过我的人全整垮。", v: [1, 0, 1, 0, 0, 1] },
-        { n: "人间蒸发，去一个没人认识我的地方重新开始。", v: [0, 0, 0, 0, 1, 0] },
-        { n: "继续生活，享受那种“我随时能买下你”的心理快感。", v: [0, 0, 0, 1, 1, 1] }
+    { t: "19. 如果获得一瓶绝不失效的“吐真剂”，你会：", o: [
+        { n: "用在随便哪个人身上，观察他们会说什么感觉很有趣。", v: [0.6, 1.0, 0.0, 1.0] },
+        { n: "用在讨厌的人身上，拿到能绝对拿捏他们的把柄。", v: [1.0, 0.3, 0.7, 1.0] },
+        { n: "用在亲近的人身上，有点好奇他们对待自己是不是真诚的。", v: [0.3, 0.1, 0.0, 0.5] },
+        { n: "立刻销毁。没人有资格粗暴剥夺别人的隐私。", v: [0.5, 1.0, 0.0, 0.0] }
     ]},
-    { t: "20. 去陌生商场寻找特定店铺，你会：", o: [
-        { n: "先看指示图确定楼层，乘坐直梯直奔目标。", v: [1, 1, 1, 1, 0, 0] },
-        { n: "随便选个门乱逛，享受偶遇的惊喜和混乱。", v: [1, 0, 1, 0, 1, 1] },
-        { n: "直接找前台询问，让ta告诉我最快的路线。", v: [1, 1, 0, 1, 0, 0] },
-        { n: "手机搜好地图，全程不和任何人交流。", v: [0, 0, 0, 1, 1, 1] }
+    { t: "20. 突然中了十亿大奖，买完豪宅享受完后，剩下的钱：", o: [
+        { n: "雇佣顶级侦探，把曾经欺负看不起我的人合法整垮。", v: [0.3, 1.0, 0.0, 1.0] },
+        { n: "作为杠杆进入上流圈子，操控高高在上的人享受俯视感。", v: [1.0, 1.0, 0.7, 1.0] },
+        { n: "匿名给每一个在低谷时给过我善意的人寄巨款报恩。", v: [0.3, 0.0, 0.3, 0.0] },
+        { n: "成立慈善信托去解决社会苦难，让钱发挥最大善意。", v: [0.7, 0.7, 0.0, 0.0] }
     ]}
 ];
 
-// 2. 状态变量
+// 3. 全局变量与控制函数
 let currentIdx = 0;
-let userVectors = [0, 0, 0, 0, 0, 0];
+let userScores = [0, 0, 0, 0];
 let historyVectors = [];
 
-// 3. 辅助函数 (放到全局或初始化时定义)
-const $ = (id) => document.getElementById(id);
+function $(id) { return document.getElementById(id); }
 
 function showScreen(id) {
     document.querySelectorAll('.scr').forEach(s => s.classList.remove('on'));
@@ -237,9 +306,39 @@ function showScreen(id) {
     window.scrollTo(0,0);
 }
 
+// 核心：全部暴露到全局作用域
+window.startTest = function() {
+    currentIdx = 0;
+    userScores = [0, 0, 0, 0];
+    historyVectors = [];
+    showScreen('s-quiz');
+    renderQuestion();
+};
+
+window.nextQuestion = function(vStr) {
+    const v = JSON.parse(vStr);
+    historyVectors.push(v);
+    v.forEach((val, i) => userScores[i] += val);
+    
+    if (currentIdx < 19) {
+        currentIdx++;
+        renderQuestion();
+    } else {
+        calculateResult();
+    }
+};
+
+window.backQuestion = function() {
+    if(currentIdx <= 0) return;
+    const lastV = historyVectors.pop();
+    lastV.forEach((val, i) => userScores[i] -= val);
+    currentIdx--;
+    renderQuestion();
+};
+
 function renderQuestion() {
     const q = QUESTIONS[currentIdx];
-    $('q-num').textContent = `${(currentIdx + 1).toString().padStart(2, '0')} / 20`;
+    $('q-num').textContent = `SCENE ${(currentIdx + 1).toString().padStart(2, '0')}`;
     $('q-fill').style.width = `${((currentIdx) / 20) * 100}%`;
     $('q-title').textContent = q.t;
     
@@ -250,105 +349,83 @@ function renderQuestion() {
     q.o.forEach((opt, i) => {
         const btn = document.createElement('button');
         btn.className = 'qx';
-        btn.innerHTML = `<span style="color:var(--t3); margin-right:12px; font-family:monospace;">${letters[i]}.</span>${opt.n}`;
-        btn.addEventListener('click', () => next(opt.v));
+        // 使用 onclick 以最高优先级绑定
+        btn.setAttribute('onclick', `nextQuestion('${JSON.stringify(opt.v)}')`);
+        btn.innerHTML = `<span class="letter">${letters[i]}.</span>${opt.n}`;
         container.appendChild(btn);
     });
 
-    if(currentIdx > 0) $('btn-back').classList.remove('hidden');
-    else $('btn-back').classList.add('hidden');
-}
-
-function next(v) {
-    historyVectors.push(v);
-    v.forEach((val, i) => userVectors[i] += val);
-    
-    if (currentIdx < 19) {
-        currentIdx++;
-        renderQuestion();
-    } else {
-        calculateResult();
-    }
-}
-
-function back() {
-    if(currentIdx <= 0) return;
-    const lastV = historyVectors.pop();
-    lastV.forEach((val, i) => userVectors[i] -= val);
-    currentIdx--;
-    renderQuestion();
+    if(currentIdx > 0) $('btn-back').style.visibility = 'visible';
+    else $('btn-back').style.visibility = 'hidden';
 }
 
 function calculateResult() {
     showScreen('s-result');
-    const normUser = userVectors.map(v => v / 10);
+    const normUser = userScores.map(v => v / 20);
     
     let minD = Infinity;
     let winner = HEROES[0];
     
     HEROES.forEach(h => {
         let d = 0;
-        for (let i = 0; i < 6; i++) d += Math.pow(normUser[i] - h.v[i], 2);
+        for (let i = 0; i < 4; i++) {
+            d += Math.pow(normUser[i] - h.v[i], 2);
+        }
         if (d < minD) { minD = d; winner = h; }
     });
 
-    const radar = generateRadar(normUser);
+    const radarVisUser = normUser.map(v => Math.min(1.0, v * 1.3));
+    const radar = generateRadar(radarVisUser);
     
     $('result-content').innerHTML = `
         <div class="rh anim-up">
             <span class="rm">${winner.m}</span>
             <h1 class="rn">${winner.n}</h1>
-            <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:12px; color:var(--t3); letter-spacing:4px; margin-top:5px;">ARCHETYPE IDENTITY</p>
+            <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:12px; color:var(--accent); letter-spacing:4px; margin-top:5px;">ARCHETYPE IDENTITY</p>
         </div>
         <div class="rc anim-up" style="animation-delay: 0.1s">
-            <p>${winner.d}</p>
+            <div id="result-desc">${winner.d}</div>
         </div>
         <div class="rh anim-up" style="animation-delay: 0.2s">
-            <p style="font-size:11px; letter-spacing:3px; color:var(--t2); font-family:monospace; margin-bottom:20px;">灵魂维度图谱</p>
+            <p style="font-size:11px; letter-spacing:4px; color:var(--t-dim); font-family:monospace; margin-bottom:20px;">灵 魂 维 度 图 谱</p>
             <div class="radar-box">${radar}</div>
         </div>
         <div class="ra anim-up" style="animation-delay: 0.3s">
-            <button class="rb-main" id="btn-save">保存结果长图</button>
-            <button class="rb-sec" onclick="location.reload()">重新开启剧本</button>
+            <button class="rb-main" onclick="saveAsImage(this)">保存剧本长图</button>
+            <button class="rb-sec" onclick="location.reload()">重新开启测试</button>
         </div>
     `;
-
-    $('btn-save').onclick = () => {
-        const b = $('btn-save'); b.textContent = '生成中...';
-        html2canvas(document.body, { backgroundColor: '#07060b', scale: 2 }).then(canvas => {
-            const a = document.createElement('a'); a.download = '电影主角结果.png'; a.href = canvas.toDataURL(); a.click();
-            b.textContent = '保存结果长图';
-        });
-    };
 }
+
+window.saveAsImage = function(btn) {
+    btn.textContent = '胶片冲洗中...';
+    html2canvas(document.body, { backgroundColor: '#2c1e16', scale: 2 }).then(canvas => {
+        const a = document.createElement('a'); a.download = 'Cinematic_Soul.png'; a.href = canvas.toDataURL(); a.click();
+        btn.textContent = '保存剧本长图';
+    });
+};
 
 function generateRadar(uv) {
-    const s = 300, c = 150, r = 90, step = Math.PI * 2 / 6;
+    const s = 300, c = 150, r = 90, step = Math.PI * 2 / 4;
     let g = '', l = '';
-    for(let i=0; i<6; i++) {
+    for(let i=0; i<4; i++) {
         const x = c + r * Math.cos(i*step - Math.PI/2), y = c + r * Math.sin(i*step - Math.PI/2);
-        const lx = c + (r+25) * Math.cos(i*step - Math.PI/2), ly = c + (r+25) * Math.sin(i*step - Math.PI/2);
-        g += `<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="rgba(237,228,211,.1)" />`;
-        l += `<text x="${lx}" y="${ly}" fill="var(--t3)" font-size="10" text-anchor="middle" dominant-baseline="central">${TL[i]}</text>`;
+        const lx = c + (r+35) * Math.cos(i*step - Math.PI/2), ly = c + (r+25) * Math.sin(i*step - Math.PI/2);
+        g += `<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="3 3" />`;
+        l += `<text x="${lx}" y="${ly}" fill="var(--t-sub)" font-size="11" font-weight="700" letter-spacing="1px" text-anchor="middle" dominant-baseline="central">${TL[i]}</text>`;
     }
+    [0.5, 1].forEach(ratio => {
+        let pts = [];
+        for(let i=0; i<4; i++) pts.push(`${c + r*ratio*Math.cos(i*step - Math.PI/2)},${c + r*ratio*Math.sin(i*step - Math.PI/2)}`);
+        g += `<polygon points="${pts.join(' ')}" fill="none" stroke="var(--border)" stroke-width="1" />`;
+    });
     const pts = uv.map((v, i) => {
-        const val = Math.max(0.1, Math.min(1, v));
+        const val = Math.max(0.05, Math.min(1.0, v));
         return `${c + r*val*Math.cos(i*step - Math.PI/2)},${c + r*val*Math.sin(i*step - Math.PI/2)}`;
     }).join(' ');
-    return `<svg viewBox="0 0 300 300">${g}<polygon points="${pts}" fill="rgba(201,168,76,.15)" stroke="var(--gold)" stroke-width="2" />${l}</svg>`;
+    
+    return `<svg viewBox="0 0 300 300">${g}<polygon points="${pts}" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="2.5" />${l}</svg>`;
 }
-
-// 4. 事件监听初始化
-document.addEventListener('DOMContentLoaded', () => {
-    $('btn-go').addEventListener('click', () => {
-        currentIdx = 0;
-        userVectors = [0, 0, 0, 0, 0, 0];
-        historyVectors = [];
-        showScreen('s-quiz');
-        renderQuestion();
-    });
-    $('btn-back').addEventListener('click', back);
-});
 </script>
 </body>
 </html>
